@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iQueue | Real-time, AI-powered queue intelligence</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-nav">
+      <div class="brand">
+        <div class="logo-orbit">
+          <div class="logo-core"></div>
+          <div class="logo-ring"></div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">iQueue</span>
+          <span class="brand-tagline">Real-time, AI-powered queue intelligence</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-link nav-link-active" data-view="home">Home</button>
+        <button class="nav-link" data-view="ops">Operations</button>
+        <button class="nav-link" data-view="employee">Employee</button>
+        <button class="nav-link" data-view="parking">Parking</button>
+        <button class="nav-link" data-view="sensor">Sensor</button>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="chip">
+          <span class="chip-icon">🌙</span>
+          <span class="chip-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- HOME VIEW -->
+      <section class="view view-active" data-view="home">
+        <section class="hero">
+          <div class="hero-left">
+            <h1>Orchestrate every line, lane, and lot.</h1>
+            <p>
+              iQueue turns 3D sensors and queueing models into live dashboards, predictions,
+              and clear instructions for everyone in your ecosystem – from operations to
+              front-line staff to your guests in the parking lot.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary" data-jump="ops">Open Ops Dashboard</button>
+              <button class="btn btn-ghost" data-jump="parking">Check Parking View</button>
+            </div>
+            <div class="hero-features">
+              <div class="pill">Edge AI + LiDAR / radar</div>
+              <div class="pill">Queue &amp; congestion forecasts</div>
+              <div class="pill">Privacy-first design</div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="hero-grid">
+              <div class="hero-card">
+                <h3>System status</h3>
+                <p><span class="dot dot-good"></span> All sensors online</p>
+                <p><span class="dot dot-warn"></span> 1 zone approaching threshold</p>
+              </div>
+              <div class="hero-card">
+                <h3>Impact (simulated)</h3>
+                <p>−32% average wait time</p>
+                <p>+18% lane utilization</p>
+              </div>
+              <div class="hero-card">
+                <h3>Personas</h3>
+                <p>Switch views to see what Ops, Staff, and Guests experience.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- OPERATIONS VIEW -->
+      <section class="view" data-view="ops">
+        <header class="view-header">
+          <h2>Operations Manager Dashboard</h2>
+          <p>Live system overview with predicted congestion and interventions.</p>
+        </header>
+        <div class="grid grid-ops">
+          <section class="card span-2">
+            <header class="section-header">
+              <div>
+                <h3>Queue overview (simulated)</h3>
+                <p class="section-sub">Average wait time &amp; throughput over the last 30 minutes.</p>
+              </div>
+            </header>
+            <div class="chart-wrap">
+              <canvas id="opsWaitChart"></canvas>
+            </div>
+          </section>
+
+          <section class="card">
+            <header class="section-header">
+              <h3>Sensor status</h3>
+            </header>
+            <ul class="sensor-list" id="sensorList"></ul>
+          </section>
+
+          <section class="card">
+            <header class="section-header">
+              <h3>Checkpoint capacity</h3>
+            </header>
+            <div class="gauge">
+              <div class="gauge-inner">
+                <div class="gauge-value" id="capacityValue">72%</div>
+                <div class="gauge-label">Security North</div>
+              </div>
+            </div>
+            <p class="section-sub">Estimated load based on current arrival + processing rate.</p>
+          </section>
+
+          <section class="card span-2">
+            <header class="section-header">
+              <h3>AI suggestions</h3>
+              <span class="tag" id="suggestionCountdown">Next update in 10s</span>
+            </header>
+            <ul class="suggestions" id="suggestionList"></ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- EMPLOYEE VIEW -->
+      <section class="view" data-view="employee">
+        <header class="view-header">
+          <h2>Employee View</h2>
+          <p>Clear instructions &amp; live pressure indicators for on-site staff.</p>
+        </header>
+        <div class="grid grid-employee">
+          <section class="card span-2">
+            <header class="section-header">
+              <h3>Next action</h3>
+              <span class="tag tag-warn">Live instruction</span>
+            </header>
+            <div class="employee-instruction">
+              <p id="employeeInstruction">Traffic flow heavy — open checkpoint C5 in <span id="employeeCountdown">07:00</span>.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <header class="section-header">
+              <h3>Queue pressure</h3>
+            </header>
+            <div class="pressure-bar">
+              <div class="pressure-fill" id="pressureFill"></div>
+            </div>
+            <p class="section-sub" id="pressureLabel">Zone C · Medium pressure</p>
+          </section>
+
+          <section class="card">
+            <header class="section-header">
+              <h3>Lane overview</h3>
+            </header>
+            <ul class="lane-list">
+              <li><span>Lane C3</span><span class="badge badge-good">OK · 6 min</span></li>
+              <li><span>Lane C4</span><span class="badge badge-warn">High · 14 min</span></li>
+              <li><span>Lane C5</span><span class="badge badge-idle">Closed</span></li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- PARKING VIEW -->
+      <section class="view" data-view="parking">
+        <header class="view-header">
+          <h2>Consumer Parking View</h2>
+          <p>Help guests find the best place to park and how busy nearby spaces are.</p>
+        </header>
+        <div class="grid grid-parking">
+          <section class="card">
+            <header class="section-header">
+              <h3>Lot availability</h3>
+              <select id="lotFilter" class="select">
+                <option value="all">All lots</option>
+                <option value="A">Lot A</option>
+                <option value="B">Lot B</option>
+                <option value="C">Garage C</option>
+              </select>
+            </header>
+            <div class="parking-map">
+              <div class="parking-legend">
+                <span><span class="spot spot-free"></span> Free</span>
+                <span><span class="spot spot-busy"></span> Taken</span>
+              </div>
+              <div class="parking-grid" id="parkingGrid"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <header class="section-header">
+              <h3>Nearest open spot</h3>
+            </header>
+            <p id="nearestSpot">Lot A · Spot A3 · 2 min walk to Terminal</p>
+            <p class="section-sub">Directions and walking time can be integrated with your maps provider.</p>
+          </section>
+
+          <section class="card">
+            <header class="section-header">
+              <h3>Nearby occupancy</h3>
+            </header>
+            <ul class="occupancy-list" id="occupancyList"></ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- SENSOR VIEW -->
+      <section class="view" data-view="sensor">
+        <header class="view-header">
+          <h2>Sensor View</h2>
+          <p>LiDAR-style point cloud and coverage schematic.</p>
+        </header>
+        <div class="grid grid-sensor">
+          <section class="card">
+            <header class="section-header">
+              <h3>LiDAR point cloud</h3>
+              <span class="tag tag-live">LIVE (simulated)</span>
+            </header>
+            <figure class="figure">
+              <img src="assets/img/lidar-view.png" alt="LiDAR point cloud mockup" class="figure-img" />
+              <figcaption class="figure-caption">
+                Each point represents a reflection from a person or surface in the sensor's field of view.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="card">
+            <header class="section-header">
+              <h3>Sensor coverage</h3>
+            </header>
+            <div class="coverage-map">
+              <div class="coverage-node node-a"><span class="coverage-label">S1</span></div>
+              <div class="coverage-node node-b"><span class="coverage-label">S2</span></div>
+              <div class="coverage-node node-c"><span class="coverage-label">S3</span></div>
+            </div>
+            <p class="section-sub">
+              Overlapping coverage ensures robust counting and redundancy even if one sensor goes offline.
+            </p>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
